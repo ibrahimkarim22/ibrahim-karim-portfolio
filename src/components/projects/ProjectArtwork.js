@@ -184,33 +184,51 @@ function ArchitectureArtwork() {
   </>;
 }
 
-function WorkflowArtwork() {
+function TuhDooArtwork() {
+  const canopy = useId();
+
   return <>
-    <path d="M26 43h189v112H26Z" fill="#91a387" /><path d="M20 37h189v112H20Z" fill="#f2efde" stroke="#536b50" strokeWidth="1.5" />
-    <g fill="#d2d8be"><path d="M28 58h52v82H28Zm59 0h52v82H87Zm59 0h55v82h-55Z" /></g>
-    <path d="M84 59v78m59-78v78" fill="none" stroke="#536b50" strokeWidth="1.5" opacity="0.35" />
-    <path d="M28 51h52m7 0h52m7 0h55" stroke="#263c2c" strokeWidth="2" />
-    <g fill="#263c2c" fontFamily="monospace" fontSize="7" fontWeight="700"><text x="28" y="47">TO DO</text><text x="87" y="47">DOING</text><text x="146" y="47">DONE</text></g>
-    <path d="M34 67h42v27H34Z" fill="#a5ad97" /><path d="M32 64h42v27H32Z" fill="#fff9e5" stroke="#75876a" strokeWidth="1.5" /><path d="M38 72h24m-24 6h17m-17 6h9" stroke="#7e9278" strokeWidth="2" />
-    <path d="M93 67h42v27H93Z" fill="#a5ad97" /><path d="M91 64h42v27H91Z" fill="#f9f7e8" stroke="#75876a" strokeWidth="1.5" /><path d="M97 72h23m-23 6h15" stroke="#7e9278" strokeWidth="2" /><path d="M97 84h29" stroke="#536b50" strokeWidth="2" opacity="0.25" /><path d="M97 84h12" stroke="#536b50" strokeWidth="2" />
-    <path d="M152 67h43v27h-43Z" fill="#acbba0" /><path d="M150 64h43v27h-43Z" fill="#f9f7e8" stroke="#536b50" strokeWidth="1.5" /><path d="M156 72h13m-13 6h9" stroke="#7e9278" strokeWidth="2" /><circle cx="181" cy="78" r="6" fill="#263c2c" /><path d="m178 78 2 2 4-5" fill="none" stroke="#f9f7e8" strokeWidth="1.5" />
-    <path d="M53 117h118" stroke="#658466" strokeWidth="1.5" strokeDasharray="4 3" opacity="0.5" /><path d="m166 113 6 4-6 4" fill="none" stroke="#536b50" strokeWidth="1.5" />
-    <g className="project-art__workflow-card">
-      <path className="project-art__workflow-shadow" d="M35 103h40v33H35Z" fill="#9e6743" opacity="0.25" />
-      <path d="M33 100h40v33H33Z" fill="#e6b27c" stroke="#943b26" strokeWidth="1.5" />
-      <path d="M39 108h16m-16 7h13" stroke="#943b26" strokeWidth="2" strokeLinecap="round" />
-      <path d="M39 124h27" stroke="#943b26" strokeWidth="2.5" strokeLinecap="round" opacity="0.22" />
-      <path className="project-art__workflow-progress" d="M39 124h27" stroke="#263c2c" strokeWidth="2.5" strokeLinecap="round" />
-      <g className="project-art__workflow-complete">
-        <circle cx="65" cy="110" r="6" fill="#263c2c" />
-        <path className="project-art__workflow-check" d="m62 110 2 2 4-5" pathLength="1" fill="none" stroke="#fff9e5" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-      </g>
+    <defs>
+      <linearGradient id={canopy} x1="0" y1="0" x2="1" y2="1">
+        <stop stopColor="#537a5c" />
+        <stop offset="1" stopColor="#183c36" />
+      </linearGradient>
+    </defs>
+    <path d="M208 23a19 19 0 1 0 10 31 19 19 0 0 1-10-31Z" fill="#f4e6c8" />
+    <path d="M21 73q26-12 55-1m93 7q23-11 52-9m-42 19q14-7 29-6" fill="none" stroke="#7d6681" strokeWidth="2" opacity=".65" />
+    <g fill="#f4e6c8" opacity=".8">
+      <circle cx="33" cy="40" r="2" /><circle cx="66" cy="25" r="2" /><circle cx="47" cy="94" r="1.8" />
+      <circle cx="25" cy="121" r="1.8" /><circle cx="150" cy="19" r="1.7" /><circle cx="176" cy="42" r="2" />
+      <circle cx="223" cy="107" r="1.5" /><circle cx="193" cy="117" r="1.9" /><circle cx="219" cy="143" r="2" />
     </g>
-    <path d="M31 162h67m8 0h27" stroke="#536b50" strokeWidth="1.5" />
+    <path d="M36 164q40-11 83-6 47-5 90 6-82 17-173 0Z" fill="#6a5770" opacity=".65" />
+    <path d="m110 134-3 28q10 5 21 0l-4-29Z" fill="#78504a" />
+    <path d="M119 37q17 27 38 42l-17-2q19 26 46 38l-24-1q23 23 45 29-37 17-87 9-44 11-86-5 29-14 49-37l-23 2q27-17 44-36l-22 4q23-17 37-43Z" fill={`url(#${canopy})`} stroke="#79a181" strokeWidth="1.25" />
+    <path d="M119 46q10 16 22 25-13 2-23-3-11 7-22 6 13-11 23-28Zm-16 38q9 5 22 3 6-1 13-4-5 10-20 13-13-2-24 0 4-5 9-12Zm-26 44q14 5 34 3 20 10 49 0l16 12q-31 12-65 2-22 3-49-4Z" fill="#e0ead8" fillOpacity=".78" />
+    <path d="M87 94q37 20 75 3m-93 23q48 25 106 3" fill="none" stroke="#ecc783" strokeWidth="1.3" strokeOpacity=".8" />
+    <g fill="#f1c677">
+      <circle cx="94" cy="97" r="2.3" /><circle cx="125" cy="105" r="2.6" /><circle cx="154" cy="100" r="2.4" />
+      <circle cx="75" cy="123" r="2.4" /><circle cx="108" cy="133" r="2.4" /><circle cx="171" cy="125" r="2.5" />
+    </g>
+    <g stroke="#f4e6c8" strokeWidth="1.6">
+      <path d="M103 74v7m58 29v7" />
+      <circle cx="103" cy="88" r="8" fill="#b6586c" />
+      <circle cx="161" cy="124" r="9" fill="#638fb2" />
+    </g>
+    <g className="project-art__tuhdoo-ornament">
+      <path d="M86 125v5" stroke="#f4e6c8" strokeWidth="2" />
+      <circle cx="86" cy="140" r="12" fill="#f2e3c5" stroke="#d2a166" strokeWidth="1.5" />
+      <path d="M81 138h10m-10 4h7" stroke="#51423b" strokeWidth="1.5" strokeLinecap="round" />
+    </g>
+    <g className="project-art__tuhdoo-star">
+      <circle cx="119" cy="29" r="24" fill="#e8af65" opacity=".16" />
+      <path d="m119 11 5 12 13 1-10 9 3 13-11-7-11 7 3-13-10-9 13-1Z" fill="#f3c775" stroke="#ffebad" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="m114 29 3.5 3.5 6-7" fill="none" stroke="#674633" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </g>
   </>;
 }
 
-const ARTWORK = { whackamole: MoleArtwork, krispy: CinemaArtwork, heyyou: SignalArtwork, bard: StageArtwork, thisportfolio: ArchitectureArtwork, kanban: WorkflowArtwork };
+const ARTWORK = { whackamole: MoleArtwork, krispy: CinemaArtwork, heyyou: SignalArtwork, bard: StageArtwork, thisportfolio: ArchitectureArtwork, kanban: TuhDooArtwork };
 
 export default function ProjectArtwork({ projectId }) {
   const Artwork = ARTWORK[projectId];

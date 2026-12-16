@@ -29,7 +29,7 @@ const projectCases = [
   ["krispy", "KRISPY", KrispyModal],
   ["heyyou", "HeyYou", HeyYouModal],
   ["bard", "BARD", BardModal],
-  ["kanban", "Tuh-Doo / Kanban Board", KanbanBoardModal],
+  ["kanban", "TUH-DOO", KanbanBoardModal],
   ["thisportfolio", "Portfolio", ThisPortfolioModal],
 ];
 
@@ -687,7 +687,7 @@ const previewCases = [
   ["BARD", "A new way into Shakespeare.", "Read scene by scene, collect favorite passages in My Highlights, and revisit the lines behind each quiz answer.", "JavaScript · React Native · Android Studio · Redux · Firebase · Firestore"],
   ["Portfolio", "Code with a visual signature.", "A developer portfolio combining a React interface with modeled and animated 3D scenes.", "JavaScript · React · Firebase · SCSS · Blender 3D · React Three Fiber"],
   ["KRISPY", "Streams, cinema, and discovery.", "A React media app for classic films, Blender open films, live TV, and webcams, with search and favorites that sync across devices.", "JavaScript · React · Firebase Authentication · Cloud Firestore · HLS.js · CSS"],
-  ["Tuh-Doo / Kanban Board", "From to-do to done.", "A task board with drag-and-drop columns and saved work tied to each user’s account.", "JavaScript · React · SCSS · Firebase · Firestore"],
+  ["TUH-DOO", "A task list on a Christmas tree.", "Hang tasks as ornaments, move them up the branches, and revisit completed work in the star.", "JavaScript · React · SCSS · Firebase · Firestore"],
   ["Whack a Mole", "A playful test of timing.", "A browser game built around quick reactions and a ticking score clock.", "JavaScript · HTML · SCSS"],
 ];
 

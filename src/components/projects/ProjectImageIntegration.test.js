@@ -122,8 +122,14 @@ it.each(modalCases)("reserves every %s image and keeps noncritical imagery lazy"
     expect(image).toHaveAttribute("data-image-state", "loading");
     if (image.getAttribute("fetchpriority") !== "high") expect(image).toHaveAttribute("loading", "lazy");
   });
-  if (["BARD", "KRISPY", "TUH-DOO"].includes(name)) {
+  if (["BARD", "KRISPY"].includes(name)) {
     expect(images.every((image) => image.getAttribute("loading") === "lazy")).toBe(true);
+  }
+  if (name === "TUH-DOO") {
+    const [hero, ...supportingImages] = images;
+    expect(hero).toHaveAttribute("fetchpriority", "high");
+    expect(hero).toHaveAttribute("loading", "eager");
+    expect(supportingImages.every((image) => image.getAttribute("loading") === "lazy")).toBe(true);
   }
 });
 

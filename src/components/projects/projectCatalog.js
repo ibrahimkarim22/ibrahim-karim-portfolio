@@ -36,8 +36,8 @@ export const PROJECTS = [
   },
   {
     id: "kanban",
-    name: "Tuh-Doo / Kanban Board",
-    description: "To Do List",
+    name: "TUH-DOO",
+    description: "Christmas tree task manager",
     technologies: ["JavaScript", "React", "SCSS", "Firebase", "Firestore"],
     ModalComponent: KanbanBoardModal,
   },

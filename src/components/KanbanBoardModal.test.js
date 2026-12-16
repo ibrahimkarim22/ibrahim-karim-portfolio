@@ -1,175 +1,147 @@
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import KanbanBoardModal from "./KanbanBoardModal";
+import { parallaxAnimation, showcaseAnimation, taskAnimation } from "./projects/tuhDooMedia";
 
 const openProject = () => render(<KanbanBoardModal isOpen closeModal={jest.fn()} />);
-const sampleBoard = () => screen.getByRole("region", { name: "Interactive sample board" });
-const column = (name) => within(sampleBoard()).getByRole("region", { name });
-const sampleTask = () => within(sampleBoard()).getByRole("listitem", { name: "Outline the idea" });
+const originalObserver = window.IntersectionObserver;
+const originalMatchMedia = window.matchMedia;
+const gif = (animation) => document.querySelector(`img[src="${animation.src}"]`);
+const demos = [
+  ["td-parallax-media", parallaxAnimation],
+  ["td-showcase-media", showcaseAnimation],
+  ["td-task-media", taskAnimation],
+];
 
-it("names the dialog and exposes a focusable case study", () => {
+afterEach(() => {
+  window.IntersectionObserver = originalObserver;
+  window.matchMedia = originalMatchMedia;
+});
+
+function mockDemoVisibility() {
+  const observers = new Map();
+  window.IntersectionObserver = jest.fn((callback) => {
+    let frameId;
+    return {
+      observe: (frame) => {
+        frameId = frame.id;
+        observers.set(frameId, callback);
+      },
+      disconnect: () => observers.delete(frameId),
+    };
+  });
+  return {
+    observers,
+    show: (id, intersectionRatio) => act(() => observers.get(id)([{ intersectionRatio, isIntersecting: intersectionRatio > 0 }])),
+  };
+}
+
+it("names the fullscreen dialog and exposes the app's current stages within a scrollable case study", () => {
   openProject();
   expect(screen.getByRole("dialog", { name: "TUH-DOO" })).toHaveAttribute("aria-modal", "true");
-  expect(screen.getByRole("region", { name: "Tuh-Doo case study" })).toHaveAttribute("tabindex", "0");
+  expect(screen.getByRole("region", { name: "TUH-DOO case study" })).toHaveAttribute("tabindex", "0");
+  const workflow = screen.getByRole("region", { name: "From gift to ornament to star" });
+  expect(within(workflow).getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)).toEqual([
+    "To Do", "In Progress", "Completed",
+  ]);
 });
 
-it("organizes the case study into named editorial sections and a clear workflow", () => {
+it("provides project links and points engineering links at the source revision", () => {
   openProject();
-  const idea = screen.getByRole("region", { name: "Make room for what matters." });
-  expect(within(idea).getByRole("heading", { name: "Make room for what matters.", level: 2 })).toBeInTheDocument();
-  const how = screen.getByRole("region", { name: "Create. Move. Finish." });
-  const steps = within(within(how).getByRole("list")).getAllByRole("listitem");
-  expect(steps).toHaveLength(3);
-  ["Create", "Move", "Finish"].forEach((name, index) => {
-    expect(within(steps[index]).getByRole("heading", { name, level: 3 })).toBeInTheDocument();
-  });
-  expect(screen.getByText("ROLE", { selector: "dt" })).toBeInTheDocument();
-  expect(screen.getByText("BUILT WITH", { selector: "dt" })).toBeInTheDocument();
-  expect(screen.getByText("FOCUS", { selector: "dt" })).toBeInTheDocument();
-  expect(screen.getByRole("region", { name: "Good work moves forward." })).toBeInTheDocument();
-  expect(screen.getByRole("region", { name: "One board. Your own rhythm." })).toBeInTheDocument();
-  expect(screen.getByRole("region", { name: "Small pieces. One thoughtful board." })).toBeInTheDocument();
-  expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
-});
-
-it("provides the same clearly labelled external project actions at the hero and footer", () => {
-  openProject();
-  const groups = [
-    screen.getByRole("group", { name: "Open the Tuh-Doo project" }),
-    screen.getByRole("group", { name: "Tuh-Doo project actions" }),
-  ];
-  groups.forEach((group) => {
-    expect(within(group).getByRole("link", { name: "Open board (opens in a new tab)" })).toHaveAttribute("href", "https://kanbanboardtodolist.web.app/");
-    expect(within(group).getByRole("link", { name: "GitHub (opens in a new tab)" })).toHaveAttribute("href", "https://github.com/ibrahimkarim22/kanbanboard");
+  for (const label of ["TUH-DOO project links", "TUH-DOO project actions"]) {
+    const links = within(screen.getByRole("group", { name: label }));
+    expect(links.getByRole("link", { name: /Open TUH-DOO/ })).toHaveAttribute("href", "https://kanbanboardtodolist.web.app/");
+    expect(links.getByRole("link", { name: /GitHub/ })).toHaveAttribute("href", "https://github.com/ibrahimkarim22/kanbanboard");
+  }
+  expect(screen.getByRole("link", { name: /Drag handling/ }).getAttribute("href")).toMatch(/\/blob\/[0-9a-f]{40}\/src\/components\/useCardDrag\.js#L221$/);
+  screen.getAllByRole("link").forEach((link) => {
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
   });
 });
 
-it("moves focus to the workflow without creating a browser-history entry", async () => {
+it.each([
+  ["Parallax", "From hearth to sky"],
+  ["Workflow", "From gift to ornament to star"],
+  ["Build", "How the tree works"],
+])("focuses the %s heading without creating a browser-history entry", async (label, heading) => {
   openProject();
   const before = window.location.href;
-  await userEvent.setup().click(screen.getByRole("button", { name: "Try the workflow" }));
-  expect(screen.getByRole("heading", { name: "Good work moves forward." })).toHaveFocus();
+  await userEvent.setup().click(screen.getByRole("button", { name: label }));
+  expect(screen.getByRole("heading", { name: heading })).toHaveFocus();
   expect(window.location.href).toBe(before);
 });
 
-it("moves a task by keyboard, retains focus, announces completion, and allows undo", async () => {
+it.each(demos)("plays %s in view without playback controls", (id, animation) => {
+  const { show } = mockDemoVisibility();
   openProject();
-  const user = userEvent.setup();
-  const next = within(sampleTask()).getByRole("button", { name: "Move Outline the idea to In Progress" });
-  next.focus();
-  await user.keyboard("{Enter}");
-  expect(within(column("Backlog")).queryByRole("listitem", { name: "Outline the idea" })).not.toBeInTheDocument();
-  expect(within(column("In Progress")).getByRole("listitem", { name: "Outline the idea" })).toBeInTheDocument();
-  expect(screen.getByRole("button", { name: "Move Outline the idea to Complete" })).toHaveFocus();
-  await user.keyboard("{Enter}");
-  expect(within(column("Complete")).getByRole("listitem", { name: "Outline the idea" })).toBeInTheDocument();
-  expect(within(sampleBoard()).getByRole("status")).toHaveTextContent("Outline the idea completed. 2 of 5 tasks complete.");
-  expect(screen.getByRole("button", { name: "Move Outline the idea to In Progress" })).toHaveFocus();
-  await user.keyboard("{Enter}");
-  expect(within(column("In Progress")).getByRole("listitem", { name: "Outline the idea" })).toBeInTheDocument();
-  expect(within(sampleBoard()).getAllByRole("listitem")).toHaveLength(5);
+  const frame = document.getElementById(id);
+  expect(within(frame).queryByRole("button")).not.toBeInTheDocument();
+  expect(gif(animation)).not.toBeInTheDocument();
+  show(id, 0.1);
+  expect(gif(animation)).not.toBeInTheDocument();
+  show(id, 0.5);
+  expect(gif(animation)).toBeInTheDocument();
+  show(id, 0);
+  expect(gif(animation)).not.toBeInTheDocument();
+  expect(within(frame).getByRole("img", { name: animation.poster.alt })).toBeInTheDocument();
 });
 
-it("supports native drag to another state without duplicating cards", () => {
+it("uses still images while reduced motion is enabled, including when the preference changes", () => {
+  const { observers, show } = mockDemoVisibility();
+  const preference = new EventTarget();
+  preference.matches = true;
+  window.matchMedia = () => preference;
   openProject();
-  const values = {};
-  const dataTransfer = { setData: (key, value) => { values[key] = value; }, getData: (key) => values[key] || "", effectAllowed: "" };
-  fireEvent.dragStart(sampleTask(), { dataTransfer });
-  fireEvent.dragOver(column("Complete"), { dataTransfer });
-  fireEvent.drop(column("Complete"), { dataTransfer });
-  expect(within(column("Complete")).getByRole("listitem", { name: "Outline the idea" })).toBeInTheDocument();
-  expect(within(sampleBoard()).getAllByRole("listitem")).toHaveLength(5);
-  fireEvent.drop(column("Backlog"), { dataTransfer });
-  expect(within(column("Complete")).getByRole("listitem", { name: "Outline the idea" })).toBeInTheDocument();
-});
-
-it("ignores foreign and same-column drops", () => {
-  openProject();
-  const foreign = { getData: () => "TD-01" };
-  fireEvent.drop(column("Complete"), { dataTransfer: foreign });
-  expect(within(column("Backlog")).getByRole("listitem", { name: "Outline the idea" })).toBeInTheDocument();
-  const values = {};
-  const dataTransfer = { setData: (key, value) => { values[key] = value; }, getData: (key) => values[key] || "" };
-  fireEvent.dragStart(sampleTask(), { dataTransfer });
-  fireEvent.drop(column("Backlog"), { dataTransfer });
-  expect(within(sampleBoard()).getAllByRole("listitem")).toHaveLength(5);
-  expect(within(sampleBoard()).getByRole("status")).toBeEmptyDOMElement();
-});
-
-it("restores the initial sample tasks with Reset board", async () => {
-  openProject();
-  const user = userEvent.setup();
-  await user.click(screen.getByRole("button", { name: "Move Outline the idea to In Progress" }));
-  await user.click(screen.getByRole("button", { name: "Reset board" }));
-  expect(within(column("Backlog")).getByRole("listitem", { name: "Outline the idea" })).toBeInTheDocument();
-  expect(within(column("Backlog")).getAllByRole("listitem")).toHaveLength(2);
-  expect(within(column("In Progress")).getAllByRole("listitem")).toHaveLength(2);
-  expect(within(column("Complete")).getAllByRole("listitem")).toHaveLength(1);
-  expect(screen.getByRole("button", { name: "Reset board" })).toHaveFocus();
-});
-
-it("preserves all app and implementation captures with meaningful descriptions and full-size access", () => {
-  openProject();
-  expect(screen.getAllByRole("img", { name: /^Tuh-Doo app:/ }).map((img) => img.getAttribute("src"))).toEqual([
-    "tuhdoo1.png", "tuhdoo2.png", "tuhdoo3.png",
-  ]);
-  expect(screen.getAllByRole("img", { name: /^Tuh-Doo implementation:/ }).map((img) => img.getAttribute("src"))).toEqual(expect.arrayContaining([
-    "kanbanReact.png", "kanbanReactTwo.png", "kanbanJS.png", "kanbanFirebase.png", "kanbanFirebaseLogin.png", "kanbanFirestore.png", "kanbanSass1.png", "kanbanSass2.png", "kanbanSass3.png",
-  ]));
-  const links = screen.getAllByRole("link", { name: /^View .* at full size/ });
-  expect(links).toHaveLength(12);
-  links.forEach((link) => {
-    expect(link).toHaveAttribute("target", "_blank");
-    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  expect(observers.size).toBe(0);
+  demos.forEach(([, animation]) => expect(gif(animation)).not.toBeInTheDocument());
+  act(() => {
+    preference.matches = false;
+    preference.dispatchEvent(new Event("change"));
   });
-  screen.getAllByRole("link", { name: /Open board/ }).forEach((link) => {
-    expect(link).toHaveAttribute("href", "https://kanbanboardtodolist.web.app/");
-    expect(link).toHaveAttribute("target", "_blank");
-    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  demos.forEach(([id, animation]) => {
+    show(id, 1);
+    expect(gif(animation)).toBeInTheDocument();
   });
-  screen.getAllByRole("link", { name: /GitHub/ }).forEach((link) => {
-    expect(link).toHaveAttribute("href", "https://github.com/ibrahimkarim22/kanbanboard");
-    expect(link).toHaveAttribute("target", "_blank");
-    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  act(() => {
+    preference.matches = true;
+    preference.dispatchEvent(new Event("change"));
+  });
+  expect(observers.size).toBe(0);
+  demos.forEach(([, animation]) => {
+    expect(gif(animation)).not.toBeInTheDocument();
+    expect(screen.getByRole("img", { name: animation.poster.alt })).toBeInTheDocument();
   });
 });
 
-it("connects the single project close control to the close action", async () => {
+it("retains both the existing close button and Escape behavior", async () => {
   const closeModal = jest.fn();
   render(<KanbanBoardModal isOpen closeModal={closeModal} />);
-  expect(screen.queryByRole("button", { name: "Close", exact: true })).not.toBeInTheDocument();
-  await userEvent.setup().click(screen.getByRole("button", { name: "Close project", exact: true }));
-  expect(closeModal).toHaveBeenCalledTimes(1);
-});
-
-it("connects Escape to close", () => {
-  const closeModal = jest.fn();
-  render(<KanbanBoardModal isOpen closeModal={closeModal} />);
+  await userEvent.setup().click(screen.getByRole("button", { name: "Close project" }));
   fireEvent.keyUp(screen.getByRole("dialog"), { key: "Escape", keyCode: 27 });
-  expect(closeModal).toHaveBeenCalledTimes(1);
+  expect(closeModal).toHaveBeenCalledTimes(2);
 });
 
-it("contains focus, restores the opener, and resets local state on reopening", async () => {
-  const project = (isOpen) => <><button>Open Tuh-Doo</button><KanbanBoardModal isOpen={isOpen} closeModal={jest.fn()} /></>;
+it("contains focus, restores the opener, and resets playback on reopening", async () => {
+  const { show } = mockDemoVisibility();
+  const project = (isOpen) => <><button>Open project</button><KanbanBoardModal isOpen={isOpen} closeModal={jest.fn()} /></>;
   const { rerender } = render(project(false));
-  const opener = screen.getByRole("button", { name: "Open Tuh-Doo" });
+  const opener = screen.getByRole("button", { name: "Open project", exact: true });
   opener.focus();
   rerender(project(true));
   await waitFor(() => expect(screen.getByRole("dialog")).toHaveFocus());
-  const user = userEvent.setup();
-  await user.click(screen.getByRole("button", { name: "Move Outline the idea to In Progress" }));
-  const last = within(screen.getByRole("group", { name: "Tuh-Doo project actions" })).getByRole("link", { name: /GitHub/ });
+  show("td-task-media", 1);
+  expect(gif(taskAnimation)).toBeInTheDocument();
+  const first = screen.getByRole("button", { name: "Parallax", exact: true });
+  const last = within(screen.getByRole("group", { name: "TUH-DOO project actions" })).getByRole("link", { name: /GitHub/ });
   last.focus();
   fireEvent.keyDown(last, { key: "Tab", keyCode: 9, which: 9 });
-  expect(screen.getByRole("button", { name: "Close project" })).toHaveFocus();
-  fireEvent.keyDown(screen.getByRole("button", { name: "Close project" }), { key: "Tab", keyCode: 9, which: 9, shiftKey: true });
+  expect(first).toHaveFocus();
+  fireEvent.keyDown(first, { key: "Tab", keyCode: 9, which: 9, shiftKey: true });
   expect(last).toHaveFocus();
   rerender(project(false));
   await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
   expect(opener).toHaveFocus();
   rerender(project(true));
-  expect(within(column("Backlog")).getByRole("listitem", { name: "Outline the idea" })).toBeInTheDocument();
-  expect(within(column("Backlog")).getAllByRole("listitem")).toHaveLength(2);
-  expect(within(column("In Progress")).getAllByRole("listitem")).toHaveLength(2);
-  expect(within(column("Complete")).getAllByRole("listitem")).toHaveLength(1);
+  expect(gif(taskAnimation)).not.toBeInTheDocument();
 });
