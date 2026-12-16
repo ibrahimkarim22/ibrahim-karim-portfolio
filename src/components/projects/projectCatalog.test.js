@@ -11,7 +11,7 @@ const expectedProjects = [
   ["bard", "BARD", "Shakespeare Reader", ["JavaScript", "React Native", "Android Studio", "Redux", "Firebase", "Firestore"], BardModal],
   ["thisportfolio", "Portfolio", "This Portfolio", ["JavaScript", "React", "Firebase", "SCSS", "Blender 3D", "React Three Fiber"], ThisPortfolioModal],
   ["krispy", "KRISPY", "Streaming Service", ["JavaScript", "React", "Firebase Authentication", "Cloud Firestore", "HLS.js", "CSS"], KrispyModal],
-  ["kanban", "Tuh-Doo / Kanban Board", "To Do List", ["JavaScript", "React", "SCSS", "Firebase", "Firestore"], KanbanBoardModal],
+  ["kanban", "TUH-DOO", "Christmas tree task manager", ["JavaScript", "React", "SCSS", "Firebase", "Firestore"], KanbanBoardModal],
   ["whackamole", "Whack a Mole", "Online Game", ["JavaScript", "HTML", "SCSS"], WhackaModal],
 ];
 

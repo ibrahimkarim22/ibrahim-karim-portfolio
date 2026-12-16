@@ -4,11 +4,13 @@ import whacka from "../../images/whacka.gif";
 import connection from "../../images/portfolio-process/heyyou-connection.jpg";
 import curtain from "../../images/portfolio-process/bard-curtain.jpg";
 import board from "../../images/portfolio-process/tuhdoo-board.jpg";
+import { treeCapture } from "./tuhDooMedia";
 
 // URL imports do not fetch images. Only user intent or project opening warms them.
 const criticalImages = {
   heyyou: [phoneHeyYouMap, phoneHeyYouChat],
   bard: [`${process.env.PUBLIC_URL || ""}/media/bard/reader.jpg`],
+  kanban: [treeCapture.src],
   whackamole: [whacka],
   thisportfolio: [connection, curtain, board],
 };

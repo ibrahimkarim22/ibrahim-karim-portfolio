@@ -124,10 +124,11 @@
     .project-selector__name { font-size: 2rem; font-weight: 800; letter-spacing: -0.065em; }
   }
   &[data-project-id="kanban"] {
-    --world-bg: #eae8d5;
-    --world-ink: #1b3526;
-    --world-accent: #943b26;
-    .project-selector__name { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.06em; }
+    --world-bg: #2c2333;
+    --world-ink: #f6ead4;
+    --world-accent: #efc681;
+    background-image: radial-gradient(ellipse at 82% 61%, #4b3b55, transparent 58%);
+    .project-selector__name { font-family: "Playfair Display", serif; font-size: 2.05rem; font-weight: 600; letter-spacing: -0.035em; }
   }
 
   &:focus-visible { outline: 3px solid #f6f1e5; outline-offset: 1px; }
@@ -599,67 +600,34 @@
   .project-selector__button[data-project-id="thisportfolio"] .project-selector__artwork :is(.project-art__crane-load, .project-art__crane-sling) { opacity: 1; }
 }
 
-// One Kanban task moves forward, works, completes, then resets out of sight.
-.project-selector__button[data-project-id="kanban"] .project-selector__artwork {
-  --project-kanban-cycle-duration: 4800ms;
-  .project-art__workflow-card { transform-box: view-box; transform-origin: 53px 116.5px; transform: none; opacity: 1; transition: none; animation: none; }
-  .project-art__workflow-shadow { transform-box: view-box; transform-origin: 53px 116.5px; transform: none; transition: none; animation: none; }
-  .project-art__workflow-progress { transform-box: view-box; transform-origin: 39px 124px; transform: scaleX(0); transition: none; animation: none; }
-  .project-art__workflow-complete { opacity: 0; transform: none; transition: none; animation: none; }
-  .project-art__workflow-check { stroke-dasharray: 1; stroke-dashoffset: 1; animation: none; }
+.project-selector__button[data-project-id="kanban"] :is(.project-art__tuhdoo-ornament, .project-art__tuhdoo-star) {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
-.project-selector__button[data-project-id="kanban"]:is(:hover, :focus-visible, [data-previewed="true"]) .project-selector__artwork {
-  .project-art__workflow-card { animation: project-kanban-card var(--project-kanban-cycle-duration) linear infinite; }
-  .project-art__workflow-shadow { animation: project-kanban-shadow var(--project-kanban-cycle-duration) ease-in-out infinite; }
-  .project-art__workflow-progress { animation: project-kanban-progress var(--project-kanban-cycle-duration) linear infinite; }
-  .project-art__workflow-complete { animation: project-kanban-complete var(--project-kanban-cycle-duration) linear infinite; }
-  .project-art__workflow-check { animation: project-kanban-check var(--project-kanban-cycle-duration) ease-out infinite; }
-}
-
-@keyframes project-kanban-card {
-  0%, 8% { opacity: 1; transform: translate(0, 0) rotate(0) scale(1); animation-timing-function: ease-out; }
-  14% { opacity: 1; transform: translate(0, -7px) rotate(-4deg) scale(1.045); animation-timing-function: cubic-bezier(0.2, 0.75, 0.25, 1); }
-  27% { opacity: 1; transform: translate(59px, -3px) rotate(2deg) scale(1.02); animation-timing-function: ease-out; }
-  31%, 48% { opacity: 1; transform: translate(59px, 0) rotate(0) scale(1); animation-timing-function: ease-out; }
-  54% { opacity: 1; transform: translate(59px, -6px) rotate(-3deg) scale(1.045); animation-timing-function: cubic-bezier(0.2, 0.75, 0.25, 1); }
-  64% { opacity: 1; transform: translate(118px, -2px) rotate(1deg) scale(1.02); animation-timing-function: ease-out; }
-  68%, 84% { opacity: 1; transform: translate(118px, 0) rotate(0) scale(1); }
-  90% { opacity: 0; transform: translate(118px, 0) rotate(0) scale(1); }
-  91%, 94% { opacity: 0; transform: translate(0, 0) rotate(0) scale(1); }
-  98%, 100% { opacity: 1; transform: translate(0, 0) rotate(0) scale(1); }
-}
-
-@keyframes project-kanban-shadow {
-  0%, 8%, 31%, 48%, 68%, 100% { opacity: 0.25; transform: none; }
-  14%, 54% { opacity: 0.34; transform: translate(1px, 4px); }
-}
-
-@keyframes project-kanban-progress {
-  0%, 31% { transform: scaleX(0); }
-  48%, 89% { transform: scaleX(1); }
-  91%, 100% { transform: scaleX(0); }
-}
-
-@keyframes project-kanban-complete {
-  0%, 68%, 91%, 100% { opacity: 0; }
-  72%, 89% { opacity: 1; }
-}
-
-@keyframes project-kanban-check {
-  0%, 71%, 91%, 100% { stroke-dashoffset: 1; }
-  78%, 89% { stroke-dashoffset: 0; }
-}
-
-@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
-  .project-selector__button[data-project-id="kanban"],
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
   .project-selector__button[data-project-id="kanban"]:is(:hover, :focus-visible, [data-previewed="true"]) {
-    .project-selector__artwork {
-      .project-art__workflow-card { animation: none; opacity: 1; transform: translate(118px, 0); }
-      .project-art__workflow-shadow { animation: none; opacity: 0.25; transform: none; }
-      .project-art__workflow-progress { animation: none; transform: scaleX(1); }
-      .project-art__workflow-complete { animation: none; opacity: 1; transform: none; }
-      .project-art__workflow-check { animation: none; stroke-dashoffset: 0; }
+    --tuhdoo-preview-duration: 5.2s;
+
+    .project-art__tuhdoo-ornament {
+      animation: project-tuhdoo-ornament var(--tuhdoo-preview-duration) ease-in-out infinite;
+    }
+
+    .project-art__tuhdoo-star {
+      animation: project-tuhdoo-star var(--tuhdoo-preview-duration) ease-in-out infinite;
     }
   }
+}
+
+@keyframes project-tuhdoo-ornament {
+  0%, 12%, 100% { opacity: 1; transform: none; }
+  30%, 51% { opacity: 1; transform: translate(65px, -52px) rotate(7deg); }
+  67% { opacity: 1; transform: translate(33px, -106px) scale(.55); }
+  71%, 90% { opacity: 0; transform: translate(33px, -109px) scale(.3); }
+  91% { opacity: 0; transform: none; }
+}
+
+@keyframes project-tuhdoo-star {
+  0%, 64%, 90%, 100% { transform: scale(1); }
+  74% { transform: scale(1.19); }
 }

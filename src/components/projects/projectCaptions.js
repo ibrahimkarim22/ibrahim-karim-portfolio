@@ -27,8 +27,8 @@ export const PROJECT_CAPTIONS = {
     technologies: ["React", "Blender 3D", "React Three Fiber"],
   },
   kanban: {
-    heading: "From to-do to done.",
-    description: "A task board with drag-and-drop columns and saved work tied to each user’s account.",
+    heading: "A task list on a Christmas tree.",
+    description: "Hang tasks as ornaments, move them up the branches, and revisit completed work in the star.",
     technologies: ["React", "Firebase", "SCSS"],
   },
 };

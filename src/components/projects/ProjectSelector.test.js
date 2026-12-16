@@ -8,7 +8,7 @@ const expectedCopy = [
   ["BARD", "Shakespeare Reader", ["JavaScript", "React Native", "Android Studio", "Redux", "Firebase", "Firestore"]],
   ["Portfolio", "This Portfolio", ["JavaScript", "React", "Firebase", "SCSS", "Blender 3D", "React Three Fiber"]],
   ["KRISPY", "Streaming Service", ["JavaScript", "React", "Firebase Authentication", "Cloud Firestore", "HLS.js", "CSS"]],
-  ["Tuh-Doo / Kanban Board", "To Do List", ["JavaScript", "React", "SCSS", "Firebase", "Firestore"]],
+  ["TUH-DOO", "Christmas tree task manager", ["JavaScript", "React", "SCSS", "Firebase", "Firestore"]],
   ["Whack a Mole", "Online Game", ["JavaScript", "HTML", "SCSS"]],
 ];
 
